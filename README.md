@@ -1,6 +1,6 @@
 # Marcel
 
-A little sheep who lives in your [Herdr](https://herdr.dev) tabs.
+A little sheep that lives in your [Herdr](https://herdr.dev) chat panes.
 
 ![Marcel](preview.png)
 

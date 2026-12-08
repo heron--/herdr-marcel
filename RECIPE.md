@@ -1,6 +1,6 @@
 # Marcel
 
-Marcel is a small black sheep who lives in one of your Herdr tabs. Every tab grows grass along the bottom edge of its chat pane. When you open Marcel's tab, he is there: grazing, walking between tufts, or napping. Click him and he hops and runs off to another tab. When a tab runs out of grass, he walks off on his own. He keeps eating in tabs you are not looking at.
+Marcel is a little sheep that lives in your chat panes.
 
 ![Marcel](preview.png)
 
