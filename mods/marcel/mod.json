@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "palette": [
+    { "title": "Marcel: let him in", "command": "mod.open", "args": { "name": "marcel" }, "words": "sheep" },
+    { "title": "Marcel: check for updates", "command": "marcel.check", "words": "sheep update" },
+    { "title": "Marcel: update now", "command": "marcel.update", "words": "sheep update" }
+  ]
+}
