@@ -76,14 +76,23 @@ function pathTo(node, id, path = []) {
   return null;
 }
 
+function bottomPadding(node) {
+  const p = node.padding;
+  if (typeof p === "number") return p;
+  if (Array.isArray(p)) return Number(p.length >= 3 ? p[2] : p[0]) || 0;
+  return 0;
+}
+
 /** Layout px between the bottom of the chat pane and the bottom of the window: the
- *  visible fixed-size blocks after it in each column that holds it. Null without a `main` node. */
+ *  visible fixed-size blocks after it in each column that holds it, plus the bottom padding
+ *  of each node that holds it. Null without a `main` node. */
 export function belowPane() {
   const path = pathTo(layout(), "main");
   if (!path) return null;
   let below = 0;
   for (let i = 0; i < path.length - 1; i++) {
     const node = path[i];
+    below += bottomPadding(node);
     if (node.type !== "column") continue;
     const kids = node.children ?? [];
     for (const kid of kids.slice(kids.indexOf(path[i + 1]) + 1)) {
