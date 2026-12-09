@@ -266,5 +266,5 @@ export function simulate(tab, now = Date.now()) {
     ({ x, facing, tuft } = next);
   }
   if (ate) saveField(tab, field);
-  setMarcel({ pos: { x, facing, tuft, at: t } });
+  if (x !== pos.x || facing !== pos.facing || tuft !== pos.tuft || t !== pos.at) setMarcel({ pos: { x, facing, tuft, at: t } });
 }

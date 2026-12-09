@@ -7,7 +7,7 @@ const SESSION = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const PENDING_MS = 3000;
 const SYNC_MS = 1000;
 const STABLE_MS = 300;
-const GRAZE_MS = 30 * 1000;
+const GRAZE_MS = 3 * 1000;
 const UPDATE_CHECK_MS = 6 * 60 * 60 * 1000;
 const UPDATE_FIRST_MS = 20 * 1000;
 
@@ -41,7 +41,7 @@ export class Host {
 
   init(cx) {
     if (checking()) return;
-    for (const key of ["marcel.h", "marcel.trace"]) if (shared(key) != null) setShared(key, null);
+    for (const key of ["marcel.h", "marcel.trace", "marcel.beat", "marcel.graze"]) if (shared(key) != null) setShared(key, null);
     cx.timer.every(SYNC_MS, () => this.watchWindow());
     cx.timer.every(GRAZE_MS, () => {
       const tab = marcel().tab;

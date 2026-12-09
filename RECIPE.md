@@ -19,7 +19,7 @@ Marcel is a little sheep that lives in your chat panes.
 - **Click:** he hops 10 px and runs off the nearer edge (0.32 px/ms, ease-in). He moves to another tab and avoids the tab you clicked him in for 15 minutes.
 - **Arriving:** if he arrives in the tab you are viewing, he walks in from a random pane edge to the nearest tuft.
 - **Naps:** once per clock hour, for 5 to 10 minutes, at a minute derived from the hour. He lies down and does not eat, walk or leave. Clicks do nothing, and the tooltip says "Marcel is asleep".
-- **Background:** while you view another tab, his eating, walking and naps are replayed every 30 s at the same pace. When you open his tab, he is wherever the replay put him.
+- **Background:** while you view another tab, his eating, walking and naps are replayed every 3 s at the same pace. When you open his tab, he is wherever the replay put him.
 - **Resize:** the field reopens when the window, sidebar or side panel changes size. Tufts are stored as fractions of the pane width, so the same grass fits the new pane.
 - **Updates:** every 6 hours (and 20 s after start) the host compares `files.json` with the copy on GitHub. A newer version posts a notification. Clicking it downloads every file listed and writes it into `mods/marcel/`, and Herdr hot-reloads the mod.
 
@@ -27,7 +27,7 @@ Marcel is a little sheep that lives in your chat panes.
 
 - **One mod, `mods/marcel/`.** `main.js` picks a role from its props:
   - **start** (no props; opened by `mod.open {name: "marcel"}` or the palette entry "Marcel: let him in") opens the host and closes itself.
-  - **host** (`host.js`): a kept window (`key: "marcel-host"`, `keep: true`, 2 × 2 px, bottom-left, no frame) that Herdr reopens on every start and layout show. Every 1 s it reads `window.json` plus the sidebar and panel sizes from `layout()`. It finds tab ages with `hc get <terminal> --json` (`created_ms`), keeps one field window open for the active tab, runs the background replay every 30 s, checks for updates, and handles the mod commands `marcel.update` and `marcel.check`.
+  - **host** (`host.js`): a kept window (`key: "marcel-host"`, `keep: true`, 2 × 2 px, bottom-left, no frame) that Herdr reopens on every start and layout show. Every 1 s it reads `window.json` plus the sidebar and panel sizes from `layout()`. It finds tab ages with `hc get <terminal> --json` (`created_ms`), keeps one field window open for the active tab, runs the background replay every 3 s, checks for updates, and handles the mod commands `marcel.update` and `marcel.check`.
   - **measure** (`roles.js`): a transparent window as big as the app window (`width: 1, height: 1` shares). Its `on_size_change` gives the window size. It opens the field window at the chat pane's bottom edge, then closes itself.
   - **field** (`field.js`): the grass, and Marcel when he lives in that tab. Every behavior choice goes through `decide()`: sleep → graze → walk to the next tuft → leave → rest.
 - **`sim.js`:** growth, naps, tuft picking, moving between tabs, and `simulate()` (the background replay).

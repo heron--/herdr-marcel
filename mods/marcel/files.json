@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "notes": "First release.",
+  "version": "1.0.1",
+  "notes": "Marcel never teleports, and he leaves finished tabs right away.",
   "files": [
     "field.js",
     "geometry.js",
