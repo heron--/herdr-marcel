@@ -6,7 +6,7 @@ Marcel is a little sheep that lives in your chat panes.
 
 ## What you see
 
-- **Grass:** a strip at the bottom of the chat pane of the tab you are viewing, 12 px tall (62 px when Marcel is in that tab). It spans the pane from the sidebar to the side panel, 6 px in from each side. Up to 10 tufts at random spots. Each tuft has one of 6 blade shapes, a size from 80% to 125% (12 × 9 px at 100%), and 3 stages: full, half, stubs. Grass and Marcel use the theme's `foreground` color.
+- **Grass:** a strip at the bottom of the chat pane of the tab you are viewing, 12 px tall (62 px when Marcel is in that tab), or taller when it sits near the bottom of the window (see Watch out). It spans the pane from the sidebar to the side panel, 6 px in from each side. Up to 10 tufts at random spots. Each tuft has one of 6 blade shapes, a size from 80% to 125% (12 × 9 px at 100%), and 3 stages: full, half, stubs. Grass and Marcel use the theme's `foreground` color.
 - **Marcel:** a flat silhouette sheep, 64 × 48 px, facing left or right. He has a cloud-shaped woolly body, a long face, flat ears like a hat brim, a cut-out eye, a second dot eye floating in front of his face, and thin curved legs with round tips.
 - **Frames** (whole-sheep sprites, swapped with no fade): `graze-up`, `graze-down`, `graze-chew` (the head tilts down to the grass), `walk-a`/`walk-b`, `leap`/`tuck` (running), and `sleep` (body flat on the ground, no legs, both eyes closed as curved lines).
 - **Optional icons:** `icon.svg` (Marcel standing) can mark his tab in a tab bar and his space in a sidebar. See the README.
@@ -47,7 +47,8 @@ Marcel is a little sheep that lives in your chat panes.
 - Restart the frame timer on every mode change (a generation counter), or the next frame waits for the old frame's time.
 - Move Marcel to his new tab at the moment of the click, not after the run. The old tab's field stays open until the run ends, through `marcel.leaving`.
 - Measure checks that the layout still matches the key before it opens the field, because the side panel can change just after a space switch.
-- Windows block clicks: the field covers the bottom 12 px (62 px in Marcel's tab) of the chat pane, and the host covers 2 × 2 px at the bottom-left of the window.
+- Herdr keeps a window's top at least 48 px above the bottom of the app window and moves a lower one up. A field whose ground is closer than that to the bottom is opened taller, up to that line, with the grass drawn at its bottom.
+- Windows block clicks: the field covers the bottom 12 px (62 px in Marcel's tab, more when it is opened taller) of the chat pane, and the host covers 2 × 2 px at the bottom-left of the window.
 - In layouts without `sidebar`/`panel`/`main` nodes, or with other paddings, the field can sit a few px off. The palette's **Marcel: raise the ground** and **Marcel: lower the ground** (4 px a step) and **Marcel: reset the ground** move it.
 
 ## Done when
