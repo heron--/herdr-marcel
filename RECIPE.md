@@ -20,7 +20,7 @@ Marcel is a little sheep that lives in your chat panes.
 - **Arriving:** if he arrives in the tab you are viewing, he walks in from a random pane edge to the nearest tuft.
 - **Naps:** once per clock hour, for 5 to 10 minutes, at a minute derived from the hour. He lies down and does not eat, walk or leave. Clicks do nothing, and the tooltip says "Marcel is asleep".
 - **Background:** while you view another tab, his eating, walking and naps are replayed every 3 s at the same pace. When you open his tab, he is wherever the replay put him.
-- **Resize:** the field reopens when the window, sidebar or side panel changes size, or when the zoom changes. Tufts are stored as fractions of the pane width, so the same grass fits the new pane.
+- **Resize:** the field reopens when the window, sidebar, side panel or the space under the chat pane changes size, when the zoom changes, or when the ground is raised or lowered. Tufts are stored as fractions of the pane width, so the same grass fits the new pane.
 - **Updates:** every 6 hours (and 20 s after start) the host compares `files.json` with the copy on GitHub. A newer version posts a notification. Clicking it downloads every file listed and writes it into `mods/marcel/`, and Herdr hot-reloads the mod.
 
 ## Built from
@@ -31,9 +31,9 @@ Marcel is a little sheep that lives in your chat panes.
   - **measure** (`roles.js`): a transparent window as big as the app window (`width: 1, height: 1` shares). Its `on_size_change` gives the window size. It opens the field window at the chat pane's bottom edge, then closes itself.
   - **field** (`field.js`): the grass, and Marcel when he lives in that tab. Every behavior choice goes through `decide()`: sleep → graze → walk to the next tuft → leave → rest.
 - **`sim.js`:** growth, naps, tuft picking, moving between tabs, and `simulate()` (the background replay).
-- **`geometry.js`:** the chat pane box. It assumes the default layout's node ids `sidebar` and `panel`, a 28 px status bar, 8 px work padding and 8 px gaps.
+- **`geometry.js`:** the chat pane box. It reads the sidebar and panel widths from the layout's `sidebar` and `panel` nodes, and the space under the chat pane from the visible fixed-size blocks after `main` in each column that holds it (the default layout's 8 px `work-bottom`). It assumes 8 px work padding and 8 px gaps, and raises or lowers the ground by `marcel.ground`.
 - **`update.js`:** reads `files.json` from `raw.githubusercontent.com/spiicy-sauce/herdr-marcel/main/mods/marcel/` and writes files with `writeTextFile`.
-- **Shared state:** `marcel` = `{tab, pos, avoid, leaving}`, `marcel.fields` = grass per tab, `marcel.field` = `{id, key}` of the open field window.
+- **Shared state:** `marcel` = `{tab, pos, avoid, leaving}`, `marcel.fields` = grass per tab, `marcel.field` = `{id, key}` of the open field window, `marcel.ground` = px the ground is raised (negative: lowered).
 - **Herdr functions:** `openOverlay` (kind `window`, frame `none`), `closeOverlay`, `shared`/`setShared`, `spaces`, `panes`, `layout`, `hc`, `readTextFile`, `writeTextFile`, `fetch`, `notify` (with `action`), `nextCommand`, `theme`, `settings().zoom`, `window()`.
 - **Programs run:** `hc get` only.
 
@@ -48,7 +48,7 @@ Marcel is a little sheep that lives in your chat panes.
 - Move Marcel to his new tab at the moment of the click, not after the run. The old tab's field stays open until the run ends, through `marcel.leaving`.
 - Measure checks that the layout still matches the key before it opens the field, because the side panel can change just after a space switch.
 - Windows block clicks: the field covers the bottom 12 px (62 px in Marcel's tab) of the chat pane, and the host covers 2 × 2 px at the bottom-left of the window.
-- In layouts without `sidebar`/`panel` nodes, or with other paddings, the field can sit a few px off.
+- In layouts without `sidebar`/`panel`/`main` nodes, or with other paddings, the field can sit a few px off. The palette's **Marcel: raise the ground** and **Marcel: lower the ground** (4 px a step) and **Marcel: reset the ground** move it.
 
 ## Done when
 

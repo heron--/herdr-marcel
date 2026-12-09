@@ -1,10 +1,9 @@
 import { openOverlay, settings } from "herdr";
-import { SPRITE_W, paneEdges } from "./sim.js";
+import { SPRITE_W, paneEdges, belowPane, groundLift } from "./sim.js";
 
 export const FIELD_H = 12;
 export const MARCEL_FIELD_H = 62;
 
-const STATUS_H = 28;
 const WORK_PADDING = 8;
 const WORK_GAP = 8;
 const DIVIDER = 1;
@@ -18,7 +17,7 @@ export function openField(windowW, windowH, tab, withMarcel, key) {
   const left = sidebarW + WORK_PADDING + PANE_INSET;
   const width = Math.round(Math.max(SPRITE_W + 20, windowW - WORK_PADDING - panelW - PANE_INSET - left));
   const height = withMarcel ? MARCEL_FIELD_H : FIELD_H;
-  const ground = windowH - STATUS_H - DIVIDER - WORK_PADDING - GROUND_INSET;
+  const ground = windowH - (belowPane() ?? WORK_PADDING) - DIVIDER - GROUND_INSET - groundLift();
   // width and height are layout px, which Herdr scales by zoom; `at` is window px.
   const zoom = Number(settings().zoom ?? 1) || 1;
   return openOverlay({
