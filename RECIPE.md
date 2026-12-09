@@ -46,6 +46,8 @@ Marcel is a little sheep that lives in your chat panes.
 - Start walks only after the field's first `on_size_change`, or the `left` transition has nothing to animate from.
 - Restart the frame timer on every mode change (a generation counter), or the next frame waits for the old frame's time.
 - Move Marcel to his new tab at the moment of the click, not after the run. The old tab's field stays open until the run ends, through `marcel.leaving`.
+- Replace a field by opening the new one first: the new field closes the old one (`marcel.field.prev`) after its first layout. Closing first leaves a gap that shows as a flash.
+- Watch only the window's size and state in `window.json`, not its position, or moving the window replaces the field.
 - Measure checks that the layout still matches the key before it opens the field, because the side panel can change just after a space switch.
 - Windows block clicks: the field covers the bottom 12 px (62 px in Marcel's tab) of the chat pane, and the host covers 2 × 2 px at the bottom-left of the window.
 - In layouts without `sidebar`/`panel` nodes, or with other paddings, the field can sit a few px off.

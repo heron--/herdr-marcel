@@ -1,5 +1,5 @@
 import { div } from "gpui-kit";
-import { openOverlay, closeOverlay, setShared, shared, hc, spaces, panes, appHome, readTextFile, nextCommand, checking, settings, window as appWindow } from "herdr";
+import { openOverlay, setShared, shared, hc, spaces, panes, appHome, readTextFile, nextCommand, checking, settings, window as appWindow } from "herdr";
 import { newField, simulate, marcel, setMarcel, fieldOverlay, setFieldOverlay, shownIn, layoutSig, activeTab, allTabs } from "./sim.js";
 import { checkForUpdate, installUpdate } from "./update.js";
 
@@ -60,8 +60,14 @@ export class Host {
 
   async watchWindow() {
     if (appWindow()?.visible === false) return;
-    const raw = (await readTextFile(`${appHome()}/window.json`)) ?? "";
-    const sig = `${raw.replace(/\s+/g, "")}|${layoutSig()}|${settings().zoom ?? 1}`;
+    let size = "";
+    try {
+      const w = JSON.parse((await readTextFile(`${appHome()}/window.json`)) ?? "{}");
+      size = `${w.state}|${Math.round(w.bounds?.[2] ?? 0)}x${Math.round(w.bounds?.[3] ?? 0)}`;
+    } catch {
+      size = "";
+    }
+    const sig = `${size}|${layoutSig()}|${settings().zoom ?? 1}`;
     const now = Date.now();
     if (sig !== this.rawSig) {
       this.rawSig = sig;
@@ -108,8 +114,8 @@ export class Host {
     const key = [SESSION, tab, withMarcel ? 1 : 0, this.sig].join("|");
     const current = fieldOverlay();
     if (current.key === key && current.id && (current.id !== "pending" || Date.now() - current.at < PENDING_MS)) return;
-    if (current.id && current.id !== "pending") closeOverlay(current.id);
-    setFieldOverlay({ id: "pending", key, at: Date.now() });
+    const prev = current.id && current.id !== "pending" ? current.id : current.prev ?? null;
+    setFieldOverlay({ id: "pending", key, at: Date.now(), prev });
     openOverlay({ mod: "marcel", kind: "window", frame: "none", width: 1, height: 1, at: { x: 0, y: 0 }, props: { measure: true, key, tab, withMarcel, layout } });
   }
 
