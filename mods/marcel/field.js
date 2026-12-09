@@ -99,8 +99,14 @@ export class Field {
   }
 
   laidOut(cx) {
-    if (this.started || !this.withMarcel) return;
+    if (this.started) return;
     this.started = true;
+    const overlay = fieldOverlay();
+    if (overlay.id === this.p.overlay && overlay.prev && overlay.prev !== this.p.overlay) {
+      closeOverlay(overlay.prev);
+      setFieldOverlay({ ...overlay, prev: null });
+    }
+    if (!this.withMarcel || checking()) return;
     cx.timer.after(80, (cx) => {
       const next = this.pendingWalk;
       this.pendingWalk = null;
@@ -221,12 +227,14 @@ export class Field {
   }
 
   dropIfStale() {
-    if (fieldOverlay().id !== this.p.overlay) closeOverlay(this.p.overlay);
+    const overlay = fieldOverlay();
+    if (overlay.id !== this.p.overlay && overlay.prev !== this.p.overlay) closeOverlay(this.p.overlay);
   }
 
   async close() {
     const overlay = fieldOverlay();
     if (overlay.id === this.p.overlay) setFieldOverlay({ ...overlay, id: null });
+    else if (overlay.prev === this.p.overlay) setFieldOverlay({ ...overlay, prev: null });
   }
 
   sheep(ink) {

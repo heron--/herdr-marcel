@@ -36,11 +36,12 @@ export class Measure {
     try {
       const zoom = Number(settings().zoom ?? 1) || 1;
       const { tab, withMarcel, key, layout } = this.p;
-      if (fieldOverlay().key !== key) return;
+      const current = fieldOverlay();
+      if (current.key !== key) return;
       if (tab === activeTab() && layout === layoutSig()) {
-        setFieldOverlay({ id: openField(size.width / zoom, size.height / zoom, tab, withMarcel, key), key });
+        setFieldOverlay({ id: openField(size.width / zoom, size.height / zoom, tab, withMarcel, key), key, prev: current.prev ?? null });
       } else {
-        setFieldOverlay({ id: null, key: null });
+        setFieldOverlay({ id: current.prev ?? null, key: null, prev: null });
       }
     } finally {
       closeOverlay(this.p.overlay);
