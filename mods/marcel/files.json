@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1",
-  "notes": "Marcel never teleports, and he leaves finished tabs right away.",
+  "version": "1.0.2",
+  "notes": "No more flashing when the grass window is replaced.",
   "files": [
     "field.js",
     "geometry.js",
